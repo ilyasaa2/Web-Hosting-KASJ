@@ -205,7 +205,7 @@ textarea:disabled {
   flex-wrap: wrap;
 }
 
-.mobile-menu-btn {
+.btn.mobile-menu-btn {
   display: none;
 }
 
@@ -505,7 +505,7 @@ textarea.input-control {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .data-table {
@@ -901,7 +901,7 @@ textarea.input-control {
     justify-content: space-between;
   }
 
-  .mobile-menu-btn {
+  .btn.mobile-menu-btn {
     display: inline-flex;
   }
 
