@@ -1,0 +1,11 @@
+# Local SQLite preview database
+web/data/
+*.sqlite
+*.db
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

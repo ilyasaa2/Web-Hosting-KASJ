@@ -1,0 +1,30 @@
+# Konfigurasi Prometheus untuk Praktikum KASJ (/etc/prometheus/prometheus.yml)
+# Memantau: Prometheus sendiri, OS Linux (node_exporter), MariaDB (mysqld_exporter), dan Aplikasi Web PHP (NetLedger)
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'node_exporter'
+    static_configs:
+      - targets: ['localhost:9100']
+        labels:
+          instance_name: 'kasj-vm-server'
+
+  - job_name: 'mariadb_exporter'
+    static_configs:
+      - targets: ['localhost:9104']
+        labels:
+          database: 'kasj_netledger'
+
+  - job_name: 'netledger_web_app'
+    metrics_path: '/metrics.php'
+    static_configs:
+      - targets: ['localhost:80']
+        labels:
+          app: 'netledger'
