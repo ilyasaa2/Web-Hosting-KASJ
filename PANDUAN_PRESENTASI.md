@@ -43,9 +43,9 @@ Informasi Database MariaDB di VM:
 
 ## 3. Alur Storytelling Presentasi (Dari Awal Sampai Akhir)
 
-### Babak 1: Konsep, Arsitektur, & Lingkungan Server
+### Babak 1: Konsep, Arsitektur, & Persiapan Awal Server
 - **Cerita pembuka**: Tugas KASJ ini membangun satu alur sistem utuh mulai dari aplikasi web, penyimpanan database, pengelolaan server berbasis panel web (Webmin), hingga pemantauan performa infrastruktur dan aplikasi secara real-time menggunakan Prometheus dan Grafana.
-- **Lingkungan server**: Berjalan di VM **Ubuntu Server 22.04 LTS** di VirtualBox.
+- **Lingkungan server & persiapan OS**: Berjalan di VM **Ubuntu Server 22.04 LTS** di VirtualBox. Tahap awal dimulai dari pembaruan paket (`apt update && apt upgrade` sambil mempertahankan konfigurasi lokal `smb.conf` yang sudah ada), instalasi LAMP stack (`apache2`, `mariadb-server`, `php`, `php-mysql`), serta pengamanan awal database melalui `mysql_secure_installation` (`unix_socket`, hapus anonymous user, nonaktifkan remote root login, dan hapus database `test`).
 - **Akses jaringan**: Menggunakan adapter **NAT** (port forwarding SSH `2222 -> 22`) yang dipadukan dengan **SSH Local Port Forwarding (`-L`)** dari Windows ke VM, sehingga seluruh layanan (`Web`, `Webmin`, `Prometheus`, `Grafana`) dapat diakses aman lewat `127.0.0.1` tanpa bergantung pada konfigurasi router Wi-Fi eksternal.
 
 ### Babak 2: Pemilihan Jenis Database & Skema Data
@@ -92,8 +92,9 @@ Informasi Database MariaDB di VM:
 
 Jika dosen bertanya kendala apa saja yang sempat ditemui saat konfigurasi dan bagaimana menyelesaikannya, berikut poin nyatanya:
 
-1. **Kendala Bridged Adapter di Wi-Fi**: Saat VM dipindah ke Bridged Adapter lewat Wi-Fi, ARP sempat terbaca tetapi paket TCP tetap timeout karena isolasi/driver Wi-Fi. Solusinya kembali ke **NAT** dan mengakses seluruh port secara aman melalui **SSH Local Port Forwarding (`ssh -p 2222 -L ...`)**.
-2. **Sisa Aturan Firewall Lama (`iptables INPUT DROP`)**: Pada awal konfigurasi, VM memiliki aturan firewall lama (`policy DROP` dan puluhan rule UFW lama) yang memblokir port `80` dan `10000`. Solusinya melakukan `sudo ufw reset` dan membuka hanya 5 port yang dibutuhkan (`22`, `80`, `10000`, `9090`, `3000`).
-3. **Bentrok VirtualHost Apache Bawaan VM**: Situs default lama (`blog.lab.local.conf`, `lab.local.conf`) tampil lebih dulu secara alfabetis ketika diakses lewat IP. Solusinya menonaktifkan VirtualHost lama dengan `sudo a2dissite` dan mengaktifkan `netledger.conf`.
-4. **Konfigurasi `prometheus-mysqld-exporter` di Ubuntu 22.04**: Service membutuhkan argumen `--config.my-cnf=/etc/prometheus/mysqld_exporter.cnf` pada `/etc/default/prometheus-mysqld-exporter` serta user MariaDB khusus (`exporter`) dengan hak akses terbatas.
-5. **Prefix UI Prometheus Paket Ubuntu**: Pada versi Prometheus di repositori Ubuntu 22.04, halaman target dan grafik berada pada path `/classic/targets` dan `/classic/graph`.
+1. **Lock `apt-get` Saat VM Baru Menyala**: Proses `unattended-upgrades` masih berjalan di latar belakang sehingga memicu lock `/var/lib/apt/lists/lock`. Solusinya menunggu proses selesai (tanpa menghapus file lock) baru menjalankan instalasi paket.
+2. **Kendala Bridged Adapter di Wi-Fi**: Saat VM dipindah ke Bridged Adapter lewat Wi-Fi, ARP sempat terbaca tetapi paket TCP tetap timeout karena isolasi/driver Wi-Fi. Solusinya kembali ke **NAT** dan mengakses seluruh port secara aman melalui **SSH Local Port Forwarding (`ssh -p 2222 -L ...`)**.
+3. **Sisa Aturan Firewall Lama (`iptables INPUT DROP`)**: Pada awal konfigurasi, VM memiliki aturan firewall lama (`policy DROP` dan puluhan rule UFW lama) yang memblokir port `80` dan `10000`. Solusinya melakukan `sudo ufw reset` dan membuka hanya 5 port yang dibutuhkan (`22`, `80`, `10000`, `9090`, `3000`).
+4. **Bentrok VirtualHost Apache Bawaan VM**: Situs default lama (`blog.lab.local.conf`, `lab.local.conf`) tampil lebih dulu secara alfabetis ketika diakses lewat IP. Solusinya menonaktifkan VirtualHost lama dengan `sudo a2dissite` dan mengaktifkan `netledger.conf`.
+5. **Konfigurasi `prometheus-mysqld-exporter` di Ubuntu 22.04**: Service membutuhkan argumen `--config.my-cnf=/etc/prometheus/mysqld_exporter.cnf` pada `/etc/default/prometheus-mysqld-exporter` serta user MariaDB khusus (`exporter`) dengan hak akses terbatas.
+6. **Prefix UI Prometheus Paket Ubuntu**: Pada versi Prometheus di repositori Ubuntu 22.04, halaman target dan grafik berada pada path `/classic/targets` dan `/classic/graph`.
