@@ -29,3 +29,19 @@ Proyek ini disiapkan untuk tugas mata kuliah **Konfigurasi dan Administrasi Sist
 - `config/apache-vhost.conf` : Template VirtualHost Apache2 yang dapat dikonfigurasi via Webmin.
 - `config/grafana-dashboard-kasj.json` : File dashboard Grafana siap impor.
 - `PANDUAN_INSTALASI.md` : Panduan instalasi lengkap dari nol pada VM Ubuntu/Debian Server.
+- `PANDUAN_PRESENTASI.md` : Alur storytelling presentasi dari awal sampai akhir, daftar URL, dan perintah SSH tunnel Windows.
+
+## Akses Cepat Saat Demo (Setelah VM & SSH Tunnel Aktif)
+
+Jalankan perintah SSH tunnel ini di **Command Prompt Windows** (1 baris utuh, biarkan terminal tetap terbuka selama demo):
+
+```cmd
+ssh -p 2222 -L 10443:127.0.0.1:10000 -L 8081:127.0.0.1:80 -L 9091:127.0.0.1:9090 -L 3001:127.0.0.1:3000 userver@127.0.0.1
+```
+
+URL yang diakses di browser Windows:
+- **Aplikasi Web NetLedger**: `http://127.0.0.1:8081/`
+- **Endpoint Metrik Web**: `http://127.0.0.1:8081/metrics.php`
+- **Webmin**: `https://127.0.0.1:10443`
+- **Prometheus Targets**: `http://127.0.0.1:9091/classic/targets`
+- **Grafana**: `http://127.0.0.1:3001`
