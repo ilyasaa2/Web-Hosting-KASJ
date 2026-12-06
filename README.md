@@ -6,13 +6,17 @@ Proyek ini disiapkan untuk tugas mata kuliah **Konfigurasi dan Administrasi Sist
 
 1. **Aplikasi Web (`web/`)**: PHP 8.x dengan REST API JSON (`api.php`), antarmuka CRUD inventaris node dan log pemeliharaan (`index.php`), serta endpoint metrik Prometheus (`metrics.php`).
 2. **Database (`database/schema_mariadb.sql`)**: **MariaDB (MySQL-compatible)** dengan dua tabel berelasi (`nodes` dan `service_logs`).
-3. **Control Panel Hosting**: **Webmin** (port `10000`) untuk mengelola Apache2 VirtualHost, database MariaDB, file aplikasi, firewall UFW, dan layanan systemd melalui browser.
-4. **Monitoring & Visualisasi**:
+3. **Control Panel Hosting**: **Webmin** (port `10000`) untuk mengelola Apache2 VirtualHost (+ SSL port `443`), database MariaDB, DNS BIND9, Mail Server Postfix, file aplikasi, dan firewall UFW.
+4. **Layanan Pendukung (DNS, SMTP, FTP)**:
+   - **BIND9** (`53`): zone `netledger.local` (`NS`, `A`, `CNAME`, `MX`, `TXT` SPF).
+   - **Postfix** (`25`, `587`): mail server lokal untuk domain `netledger.local`.
+   - **vsftpd** (`21`, `40000-40100`): FTP server dengan isolasi `chroot` per user.
+5. **Monitoring & Visualisasi**:
    - `node_exporter` (port `9100`): metrik CPU, RAM, disk, dan trafik jaringan Linux.
    - `mysqld_exporter` (port `9104`): metrik koneksi aktif, query per detik, dan kesehatan MariaDB.
    - `/metrics.php` (port `80`): metrik aplikasi NetLedger (jumlah node per status dan koneksi database).
    - **Prometheus** (port `9090`): mengambil (*scrape*) seluruh target setiap 15 detik.
-   - **Grafana** (port `3000`): menampilkan dashboard terintegrasi dari file `config/grafana-dashboard-kasj.json`.
+   - **Grafana** (port `3000`): menampilkan dashboard terintegrasi (CPU, RAM, Disk, Network, DB, & Node NetLedger) dari file `config/grafana-dashboard-kasj.json`.
 
 ## Alasan Pemilihan Database MariaDB
 
