@@ -34,7 +34,7 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 0 },
       "id": 1,
       "options": {
         "colorMode": "background",
@@ -63,7 +63,7 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "gridPos": { "h": 5, "w": 5, "x": 4, "y": 0 },
       "id": 2,
       "targets": [
         {
@@ -88,7 +88,7 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "gridPos": { "h": 5, "w": 5, "x": 9, "y": 0 },
       "id": 3,
       "targets": [
         {
@@ -109,7 +109,7 @@
         "defaults": {},
         "overrides": []
       },
-      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "gridPos": { "h": 5, "w": 5, "x": 19, "y": 0 },
       "id": 4,
       "targets": [
         {
@@ -174,6 +174,31 @@
       ],
       "title": "Aktivitas Database MariaDB (mysqld_exporter)",
       "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 5, "w": 5, "x": 14, "y": 0 },
+      "id": 7,
+      "targets": [
+        {
+          "expr": "(1 - (node_filesystem_avail_bytes{mountpoint=\"/\",fstype!=\"rootfs\"} / node_filesystem_size_bytes{mountpoint=\"/\",fstype!=\"rootfs\"})) * 100",
+          "legendFormat": "Disk Usage / (%)",
+          "refId": "A"
+        }
+      ],
+      "title": "Penggunaan Disk Root (%)",
+      "type": "gauge"
     }
   ],
   "schemaVersion": 39,
